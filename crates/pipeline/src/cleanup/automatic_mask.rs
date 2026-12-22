@@ -5,7 +5,7 @@
 use super::js_round;
 use super::windows::Rect;
 
-const ISOLATED_SCENE_INK_MIN_SIDE: f64 = 20.0;
+const ISOLATED_SCENE_INK_MIN_SIDE: f64 = 2.0;
 const ISOLATED_SCENE_INK_MAX_SIDE: f64 = 512.0;
 
 const GLYPH_MODEL_SIDE: f64 = 1024.0;
@@ -40,7 +40,7 @@ fn js_max(a: f64, b: f64) -> f64 {
     }
 }
 
-/// Whether a crop fits the `[20, 512] × [20, 512]` limits of `isolatedSceneInk`.
+/// Whether a crop fits the `[2.0, 512] × [2.0, 512]` limits of `isolatedSceneInk`.
 pub fn isolated_scene_ink_fits(width: f64, height: f64) -> bool {
     width >= ISOLATED_SCENE_INK_MIN_SIDE
         && height >= ISOLATED_SCENE_INK_MIN_SIDE
@@ -146,8 +146,8 @@ mod tests {
 
     #[test]
     fn isolated_scene_ink_checks_inclusive_bounds() {
-        assert!(!isolated_scene_ink_fits(19.0, 20.0));
-        assert!(isolated_scene_ink_fits(20.0, 20.0));
+        assert!(!isolated_scene_ink_fits(1.0, 2.0));
+        assert!(isolated_scene_ink_fits(2.0, 2.0));
         assert!(isolated_scene_ink_fits(512.0, 512.0));
         assert!(!isolated_scene_ink_fits(513.0, 512.0));
         assert!(!isolated_scene_ink_fits(f64::NAN, 100.0));
